@@ -1,14 +1,14 @@
 <div dir="rtl" lang="fa" align="right">
 
-<p align="center"><a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV — صفحه اصلی تمیز و بدون تبلیغ برای تلویزیون" width="800"></a></p>
+<p align="center"><a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian"><img src="https://raw.githubusercontent.com/m4tinbeigi-official/cleanyourtv-persian/main/docs/banner.png" alt="CleanYourTV Persian — صفحه اصلی تمیز و بدون تبلیغ برای تلویزیون" width="800"></a></p>
 
 <p align="center" dir="ltr"><a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.hu.md">Magyar</a> · <strong lang="fa" dir="rtl">فارسی</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Gathin23/cleanyourtv/stargazers"><img src="https://img.shields.io/github/stars/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="ستاره‌ها در GitHub"></a>
-  <a href="https://github.com/Gathin23/cleanyourtv/pulls?q=is%3Amerged"><img src="https://img.shields.io/github/issues-search?query=repo%3AGathin23%2Fcleanyourtv%20is%3Apr%20is%3Amerged&style=flat&cacheSeconds=1800&label=merged%20PRs&color=cfffcf&labelColor=15181e" alt="درخواست‌های ادغام‌شده"></a>
-  <a href="https://github.com/Gathin23/cleanyourtv/network/members"><img src="https://img.shields.io/github/forks/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="فورک‌ها"></a>
-  <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://img.shields.io/github/contributors/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="مشارکت‌کنندگان"></a>
+  <a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian/stargazers"><img src="https://img.shields.io/github/stars/m4tinbeigi-official/cleanyourtv-persian?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="ستاره‌ها در GitHub"></a>
+  <a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian/pulls?q=is%3Amerged"><img src="https://img.shields.io/github/issues-search?query=repo%3Am4tinbeigi-official%2Fcleanyourtv-persian%20is%3Apr%20is%3Amerged&style=flat&cacheSeconds=1800&label=merged%20PRs&color=cfffcf&labelColor=15181e" alt="درخواست‌های ادغام‌شده"></a>
+  <a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian/network/members"><img src="https://img.shields.io/github/forks/m4tinbeigi-official/cleanyourtv-persian?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="فورک‌ها"></a>
+  <a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian/graphs/contributors"><img src="https://img.shields.io/github/contributors/m4tinbeigi-official/cleanyourtv-persian?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="مشارکت‌کنندگان"></a>
   <a href="https://buymeacoffee.com/gathint"><img src="https://img.shields.io/badge/support-%E2%9D%A4-ff5e8a?style=flat&labelColor=15181e" alt="حمایت از پروژه"></a>
   <a href="https://www.producthunt.com/products/cleanyourtv"><img src="https://img.shields.io/badge/Product%20Hunt-upvote%20%E2%96%B2-da552f?style=flat&logo=producthunt&logoColor=white&labelColor=15181e" alt="CleanYourTV در Product Hunt"></a>
 </p>
