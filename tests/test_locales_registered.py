@@ -49,6 +49,7 @@ NAMES = {
     "el": "Greek",
     "es": "Spanish",
     "es-419": "Latin American Spanish",
+    "fa": "Persian",
     "fi": "Finnish",
     "fr": "French",
     "in": "Indonesian",

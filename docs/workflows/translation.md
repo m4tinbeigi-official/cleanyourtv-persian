@@ -16,7 +16,7 @@
    - `bools.xml`: `date_single_line` false when the language's weekday and month names do not fit on one
      line (`values-de`, `values-el`, `values-es`, `values-b+es+419`, `values-ast`, `values-pt`, `values-ru`,
      `values-sl`, `values-uk` and `values-hu` set it), and `rtl_app_grid`/`rtl_menu_bar` true for a right-to-left language
-     (`values-iw`).
+     (`values-iw`, `values-fa`).
    - `fonts.xml`: point `font_body`, `font_regular` and the other `font_*` at the system families when the
      bundled Outfit has no glyphs for the language's letters (`values-vi`, #833).
    - `lunar.xml`: the lunar date format, the leap-month wording and the stem and branch names, for a
