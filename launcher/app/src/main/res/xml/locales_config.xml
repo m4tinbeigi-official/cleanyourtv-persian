@@ -19,6 +19,7 @@
     <locale android:name="sr-Latn" />
     <locale android:name="pl" />
     <locale android:name="ar" />
+    <locale android:name="fa" />
     <!-- Android uses the legacy iw qualifier for Hebrew resources. -->
     <locale android:name="iw" />
     <locale android:name="tr" />

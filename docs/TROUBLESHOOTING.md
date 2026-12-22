@@ -45,7 +45,12 @@ Things that bit us or contributors, so they don't bite you. Commands use `tools/
   ([#4863](https://github.com/Gathin23/cleanyourtv/issues/4863)). Every switch-on restarted the box within
   seconds, after the boot Developer options read USB debugging off, and that firmware has no Wireless
   debugging entry either, so nothing else opens the port. A build that cannot hold the switch has no way
-  in, and this repo does not work around one.
+  in, and this repo does not work around one. A second owner reported the same restart in December 2026,
+  on a box that reads `UKG3.250826.001.V816.0.11.0.UZFAABX` too, with a 1 June 2026 security patch; seven
+  taps on Build number did nothing there, and after opening Developer options through a Play Store app
+  that opens hidden activities (as the next bullet describes) switching USB debugging on restarted the box.
+  That build string is therefore not a guarantee: the switch is worth trying after an update, and a box
+  that still restarts on it has no way in.
 - **Developer options is hidden, or Build number asks for a password**, seen on an ISP box (FPT Play
   650, Android TV 14): tapping Build seven times opens a password prompt instead of unlocking the menu.
   Often only the way in is locked, not the screen itself: TvSettings still has
@@ -1062,6 +1067,13 @@ Things that bit us or contributors, so they don't bite you. Commands use `tools/
   was already on and nothing else, and Wi-Fi stays dead in this state - it needs the framework, which is
   why the route is wired-only. It is what to try once the boot is already stuck, not a reason to treat
   disabling a CVTE launcher as safer.
+  A second owner on the same issue got a set whose stock launcher is
+  `com.cvte.tv.launcher.haumea` back with no DHCP server at all: on Linux, `nmcli connection add type
+  ethernet ifname <iface> con-name eth0-ll ipv4.method link-local` followed by
+  `nmcli connection up eth0-ll` put the laptop's interface on link-local addressing,
+  `arp-scan -I <iface> --localnet` found the set at a `169.254.x.x` address, and
+  `adb connect 169.254.10.20:5555` then `adb shell pm enable --user 0 com.cvte.tv.launcher.haumea`
+  brought it back.
   The prompt therefore keeps the stock launcher enabled on CVTE boards without a tested list.
 - **Accounts & profiles is empty after the stock launcher is disabled** (TCL 75C845X2, `G08_4K_GB`,
   Google TV 14, [#304](https://github.com/Gathin23/cleanyourtv/discussions/304)). The accounts are still
@@ -1443,7 +1455,10 @@ Things that bit us or contributors, so they don't bite you. Commands use `tools/
   package-state counterpart of the lazy app-ops write above. A `sync` before the reboot does not stand in
   for the wait: on an A4 on Android TV 9 (`PTMR.190127.037` / `02.00.00.01`), `sync` and the reboot
   `tools/tv.py --reboot` sends, a few seconds after `tools/disable.sh`, brought all four packages of the
-  batch back, and the same batch given 25 seconds stayed disabled. `sync` flushes what is already on its
+  batch back, and the same batch given 25 seconds stayed disabled. A TCL G10 (`G10_4K_GB_NF_32BIT`,
+  Android 12, `STT2.230203.001`) needed longer still: a reboot sent a few seconds after the pm changes
+  lost every package, and the same changes survived once about 90 seconds were left before rebooting
+  ([#5062](https://github.com/Gathin23/cleanyourtv/issues/5062)). `sync` flushes what is already on its
   way to disk, and Android has not written the package state yet.
 - **A firmware update quietly undoes the cleanup.** The update installs over the cleaned-up system, so
   every listed package is enabled again, Home goes back to the stock launcher and new preloads
@@ -1594,6 +1609,18 @@ Things that bit us or contributors, so they don't bite you. Commands use `tools/
   `examples/tcl-q7c-google-tv` saw it too). It happens when Wireless debugging is switched on before Wi-Fi is up,
   as at boot: the TLS server never binds and `adb mdns services` lists no `_adb-tls-connect._tcp`. Switching it
   off and on once Wi-Fi is connected brings the address back. Switch Wireless debugging off again when you are done.
+- **Holding the Power button stops showing the Restart / Power off dialog on a TCL Bluetooth+IR remote**
+  (TCL 43P7LS, `G10_4K_GB_NF_32BIT`, Google TV 12, `STT2.230203.001 AS50`). On this remote the Power button sends
+  over IR rather than Bluetooth, so holding it while pointed away from the TV does nothing even while D-pad and
+  volume still work over Bluetooth; `settings get global power_button_long_press` stays `1`
+  (`LONG_PRESS_POWER_GLOBAL_ACTIONS`) and nothing in the debloat or launcher changed it. Point the remote directly
+  at the TV's IR receiver and hold Power to bring the Restart dialog back.
+- **`show_stats` shows Memory and Storage, but no CPU %** (TCL 43P7LS, `G10_4K_GB_NF_32BIT`, Realtek `rtd6748`,
+  Google TV 12, `STT2.230203.001 AS50`). On Android 8 and later, SELinux blocks non-root apps from reading
+  `/proc/stat`, `/proc/loadavg` and `/proc/uptime` (`neverallow untrusted_app_all`), so the launcher falls back to
+  `/sys/devices/system/cpu/cpu*/cpuidle/state*/time`. Kernels that ship without `cpuidle` (such as Realtek
+  `rtd6748`, where `scaling_governor` also stays locked to `performance` at 1066 MHz) expose no readable non-root
+  CPU load counter, so the launcher intentionally leaves CPU % out rather than showing a dead placeholder.
 
 ## Accessibility helper enabled but the remote button does nothing
 

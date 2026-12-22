@@ -219,7 +219,7 @@ Una pantalla de inicio nativa y muy ligera para Android TV: **unos 609 KB**, pro
 |---|---|
 | **Configuración** | Orden del dock, aplicaciones ocultas, app de TV en directo, de 4 a 7 elementos por fila y animaciones reducidas. Todo definido en [`config.xml`](launcher/app/src/main/res/values/config.xml). |
 | **Ajustes en el televisor** | Mantén OK pulsado en Ajustes para acceder a las opciones del launcher. Opcionalmente, `launcher_settings_button` permite que una pulsación simple las abra directamente; la configuración del televisor continúa accesible desde la propia página de ajustes y mediante el icono correspondiente. |
-| **36 idiomas** | Sigue el idioma del televisor, con un diseño totalmente reflejado de derecha a izquierda en hebreo. |
+| **37 idiomas** | Sigue el idioma del televisor, con un diseño totalmente reflejado de derecha a izquierda en hebreo. |
 | **Temas** | Fondo, fondo de pantalla y diseño definidos en un `config.json` enviado por Wi-Fi, sin recompilar. 35 temas están incluidos en [`themes/`](themes/), incluyendo el `default/` integrado. |
 | **Biblioteca de aplicaciones** | Opcional: permite explorar todas las aplicaciones instaladas y agregar o retirar accesos directos de la pantalla de inicio. Consulta [la guía de la biblioteca de aplicaciones](docs/app-library.md). |
 | **Menú contextual de elementos** | Habilitado por defecto (`tile_menu`): mantén OK pulsado sobre un elemento para acceder a Mover, Quitar de la pantalla de inicio e Información de la app. Si se desactiva, mantener OK pulsado abre Información de la app directamente. |
@@ -386,7 +386,7 @@ La contribución más valiosa es la lista de limpieza de aplicaciones de tu tele
 |---|---|
 | **Lista de limpieza de tu televisor** | Es la colaboración más útil: la próxima persona con ese modelo se ahorrará toda la etapa de identificación. |
 | **Launcher y prompt** | Las mejoras en el launcher y los refinamientos para que el prompt resulte más claro son igualmente bienvenidos. |
-| **¿Has creado algo a partir de este proyecto?** | Un launcher, una adaptación o un tema: añádelo a [SHOWCASE.md](SHOWCASE.md), que ya reúne 310 proyectos organizados en pantallas de inicio, forks, complementos, herramientas y otras plataformas, con un índice por marca de televisor. |
+| **¿Has creado algo a partir de este proyecto?** | Un launcher, una adaptación o un tema: añádelo a [SHOWCASE.md](SHOWCASE.md), que ya reúne 313 proyectos organizados en pantallas de inicio, forks, complementos, herramientas y otras plataformas, con un índice por marca de televisor. |
 
 Las personas cuyo trabajo forma parte de este repositorio:
 

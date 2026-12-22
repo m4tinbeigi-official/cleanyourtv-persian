@@ -1,14 +1,14 @@
 <div dir="rtl" lang="fa" align="right">
 
-<p align="center"><a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV — صفحه اصلی تمیز و بدون تبلیغ برای تلویزیون" width="800"></a></p>
+<p align="center"><a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian"><img src="https://raw.githubusercontent.com/m4tinbeigi-official/cleanyourtv-persian/main/docs/banner.png" alt="CleanYourTV Persian — صفحه اصلی تمیز و بدون تبلیغ برای تلویزیون" width="800"></a></p>
 
 <p align="center" dir="ltr"><a href="README.md">English</a> · <a href="README.he.md" lang="he" dir="rtl">עברית</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">正體中文</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.ja.md">日本語</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.de.md">Deutsch</a> · <a href="README.uk.md">Українська</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uz.md">Oʻzbekcha</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.el.md">Ελληνικά</a> · <a href="README.th.md">ภาษาไทย</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.hu.md">Magyar</a> · <strong lang="fa" dir="rtl">فارسی</strong></p>
 
 <p align="center">
-  <a href="https://github.com/Gathin23/cleanyourtv/stargazers"><img src="https://img.shields.io/github/stars/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="ستاره‌ها در GitHub"></a>
-  <a href="https://github.com/Gathin23/cleanyourtv/pulls?q=is%3Amerged"><img src="https://img.shields.io/github/issues-search?query=repo%3AGathin23%2Fcleanyourtv%20is%3Apr%20is%3Amerged&style=flat&cacheSeconds=1800&label=merged%20PRs&color=cfffcf&labelColor=15181e" alt="درخواست‌های ادغام‌شده"></a>
-  <a href="https://github.com/Gathin23/cleanyourtv/network/members"><img src="https://img.shields.io/github/forks/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="فورک‌ها"></a>
-  <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://img.shields.io/github/contributors/Gathin23/cleanyourtv?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="مشارکت‌کنندگان"></a>
+  <a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian/stargazers"><img src="https://img.shields.io/github/stars/m4tinbeigi-official/cleanyourtv-persian?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="ستاره‌ها در GitHub"></a>
+  <a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian/pulls?q=is%3Amerged"><img src="https://img.shields.io/github/issues-search?query=repo%3Am4tinbeigi-official%2Fcleanyourtv-persian%20is%3Apr%20is%3Amerged&style=flat&cacheSeconds=1800&label=merged%20PRs&color=cfffcf&labelColor=15181e" alt="درخواست‌های ادغام‌شده"></a>
+  <a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian/network/members"><img src="https://img.shields.io/github/forks/m4tinbeigi-official/cleanyourtv-persian?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="فورک‌ها"></a>
+  <a href="https://github.com/m4tinbeigi-official/cleanyourtv-persian/graphs/contributors"><img src="https://img.shields.io/github/contributors/m4tinbeigi-official/cleanyourtv-persian?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="مشارکت‌کنندگان"></a>
   <a href="https://buymeacoffee.com/gathint"><img src="https://img.shields.io/badge/support-%E2%9D%A4-ff5e8a?style=flat&labelColor=15181e" alt="حمایت از پروژه"></a>
   <a href="https://www.producthunt.com/products/cleanyourtv"><img src="https://img.shields.io/badge/Product%20Hunt-upvote%20%E2%96%B2-da552f?style=flat&logo=producthunt&logoColor=white&labelColor=15181e" alt="CleanYourTV در Product Hunt"></a>
 </p>
@@ -16,6 +16,16 @@
 <p align="center">
   <a href="https://trendshift.io/repositories/310225"><img src="docs/trending-badge.png" alt="رتبه اول در Trendshift" width="360"></a>
 </p>
+
+## ویژگی‌های اختصاصی نسخه فارسی (CleanYourTV Persian)
+
+- **فونت وزیرمتن (Vazirmatn):** اعمال‌شده روی کل لانچر و ساب‌ست‌شده (`189 KB`) با حفظ محور وزن متغیر و پشتیبانی از تمام ۳۷ زبان.
+- **زبان فارسی (`fa`) و چیدمان راست‌به‌چپ (RTL):** ترجمه کامل رابط کاربری، نام ماه‌های شمسی و آینه‌سازی داک، شبکه و منوها.
+- **انتخاب زبان روی تلویزیون:** جابه‌جایی سریع بین `سیستم`، `فارسی` و `English` مستقیماً از تنظیمات لانچر.
+- **سوییچ تاریخ شمسی روی تلویزیون:** پیش‌فرض خاموش (`shamsi_date: false`)؛ با روشن کردن آن در تنظیمات، تاریخ شمسی با **ارقام فارسی** (مثل `۱ دی ۱۴۰۵`) بالای تاریخ میلادی نمایش داده می‌شود.
+- **بهینه‌سازی سرعت و حافظه:** کش `RecyclerView` برای حرکت روان‌تر D-pad و آزادسازی فوری بیت‌مپ‌های میانی هنگام کوچک‌سازی بنرهای بزرگ.
+- **پس‌زمینه سفارشی:** تصویر `1920×1080` (`73 KB`) در `themes/scenes/wallpapers/15-custom-876590.jpg`.
+- **همگام با ۶۵ پول ریکوئست آماده مرج:** قدردانی از ۳۰ مشارکت‌کننده در [THANKS.md](THANKS.md).
 
 ## از کجا شروع کنم؟
 
@@ -49,7 +59,7 @@
 | کجا | چه کار کنید |
 |---:|---:|
 | **1. روی تلویزیون** | بروید به Settings، بعد Device Preferences و About. روی Build هفت بار OK بزنید، برگردید به Developer options و USB debugging را روشن کنید. اگر گزینه‌ای برای دیباگ شبکه یا ADB هم هست، آن را هم روشن کنید. تلویزیون را روشن نگه دارید. |
-| **2. روی کامپیوتر** | مخزن را با <code dir="ltr">git clone https://github.com/Gathin23/cleanyourtv</code> کلون کنید، پوشه را در دستیار باز کنید، محتوای [PROMPT.md](PROMPT.md) را در آن بچسبانید و مدل تلویزیون را بگویید. |
+| **2. روی کامپیوتر** | مخزن را با <code dir="ltr">git clone https://github.com/m4tinbeigi-official/cleanyourtv-persian</code> کلون کنید، پوشه را در دستیار باز کنید، محتوای [PROMPT.md](PROMPT.md) را در آن بچسبانید و مدل تلویزیون را بگویید. |
 | **3. حین کار** | درخواست دیباگ را روی تلویزیون تأیید کنید و انتخاب کنید کدام برنامه‌ها بمانند، کدام‌ها در ردیف اصلی باشند و به چه ترتیبی، و آیا دستیار صوتی، Chromecast و آپدیت فریمور بمانند یا نه. |
 
 کلون کردن مخزن مهم است، چون دستیار به جای نوشتن اسکریپت‌های خودش از همین اسکریپت‌های آزموده استفاده می‌کند: <code dir="ltr">tools/disable.sh</code> و <code dir="ltr">launcher/build-and-install.sh</code>. این‌ها پشتیبان می‌گیرند، مطمئن می‌شوند صفحه اصلی از دست نرود و راه برگشت را ثبت می‌کنند. دستیار پشتیبان می‌گیرد، غیرفعال می‌کند، لانچر را می‌سازد و نصب می‌کند و هر مرحله را با اسکرین‌شات از خود تلویزیون چک می‌کند.
@@ -376,6 +386,6 @@ ADB شبکه‌ای روی پورت 5555 رمزنگاری نمی‌شود و د�
 
 ## مجوز
 
-این پروژه تحت [مجوز MIT](LICENSE) منتشر شده است. فونت Outfit تحت [SIL Open Font License](launcher/FONT-LICENSE-OFL.txt) منتشر شده است.
+این پروژه تحت [مجوز MIT](LICENSE) منتشر شده است. فونت‌های Vazirmatn و Outfit تحت [SIL Open Font License](launcher/FONT-LICENSE-OFL.txt) منتشر شده‌اند. فهرست مشارکت‌کنندگان در [THANKS.md](THANKS.md) آمده است.
 
 </div>

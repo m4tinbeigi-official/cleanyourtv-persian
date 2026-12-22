@@ -117,7 +117,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
      * 2025-01-01. TVs without a clock battery boot at the epoch (08:00 in China) and keep it until network
      * time arrives; the clock, date and greeting stay hidden before then.
      */
-    private static final long TIME_VALID_AFTER_MS = 1_735_689_600_000L;
+    static final long TIME_VALID_AFTER_MS = 1_735_689_600_000L;
     private String liveTvPkg;
     private boolean homeIgnoreChannelKeys;
     /** Launcher settings' change count this Home was built with (see onResume). */
@@ -688,6 +688,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             @Override public int getSpanSize(int position) { return !singleRow && adapter != null && adapter.isLibraryAt(position) ? COLUMNS : 1; }
         });
         grid.setHasFixedSize(true);
+        grid.setItemViewCacheSize(COLUMNS * 2);
         grid.setItemAnimator(null);
         // Tiles that scroll out while reordering come back from the view cache without a rebind; set their
         // dimming again whenever one attaches, so alpha matches the current mode.
@@ -1415,10 +1416,22 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (hasFocus) {
             startPendingSettingsReorder();
             if (libraryFocusPending && appLibrary == null) focusLibrary();
+            else if (appLibrary == null) grid.post(this::refocusTileFromGrid);
             showCardPrompt();
         } else {
             cancelHoldOk();   // a dialog or another window took the remote while OK was held
         }
+    }
+
+    /**
+     * At boot Home's window gets focus in touch mode after a tile already took focus. Entering touch mode
+     * hands focus to the nearest ancestor focusable in touch mode, the grid itself: no tile shows focus,
+     * and the first D-pad press leaves the grid for the top bar. Put focus back on the tile.
+     */
+    private void refocusTileFromGrid() {
+        if (appLibrary != null || !hasWindowFocus() || reordering) return;
+        View focused = getCurrentFocus();
+        if (focused == null || focused == grid) focusTile(lastFocused);
     }
 
     /** Hides the glass when focus leaves the tiles (added in onCreate, removed in onDestroy). */
@@ -2767,7 +2780,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             View card = vh.itemView.findViewById(R.id.card);
             // Already focused (e.g. back from an app): no focus change fires, so restore the glass by hand.
             if (card.isFocused()) onTileFocused(pos, card);
-            else card.requestFocus();
+            else takeFocus(card);
             return;
         }
         // Not laid out yet: scroll there, then focus once the scroll settles.
@@ -2775,7 +2788,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             grid.scrollToPosition(pos);
             grid.post(() -> {
                 RecyclerView.ViewHolder h = grid.findViewHolderForAdapterPosition(pos);
-                if (h != null) h.itemView.findViewById(R.id.card).requestFocus();
+                if (h != null) takeFocus(h.itemView.findViewById(R.id.card));
             });
             return;
         }
@@ -2788,11 +2801,21 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 pendingFocusScroll = null;
                 RecyclerView.ViewHolder h = rv.findViewHolderForAdapterPosition(pos);
                 View target = h != null ? h.itemView.findViewById(R.id.card) : rv.getChildAt(0);
-                if (target != null) target.requestFocus();
+                if (target != null) takeFocus(target);
             }
         };
         grid.addOnScrollListener(pendingFocusScroll);
         grid.smoothScrollToPosition(pos);
+    }
+
+    /**
+     * After boot the window starts in touch mode, where a tile (not focusable in touch mode) refuses
+     * requestFocus(): Home showed no focus until the first key press, which then landed on the top bar.
+     * requestFocusFromTouch() leaves touch mode first, as that key press would.
+     */
+    private static void takeFocus(View view) {
+        if (view.isInTouchMode()) view.requestFocusFromTouch();
+        else view.requestFocus();
     }
 
     // ---- top bar ---------------------------------------------------------------------------------
