@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -35,9 +35,10 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon testReleaseUnitTest lintRelease assembleRelease
 
-      - name: Report release APK size
+      - name: Prepare APK and report size
         run: |
-          size=$(stat -c %s launcher/app/build/outputs/apk/release/app-release.apk)
+          cp launcher/app/build/outputs/apk/release/app-release.apk CleanYourTV-Persian.apk
+          size=$(stat -c %s CleanYourTV-Persian.apk)
           echo "release APK: $size bytes ($((size / 1024)) KB)"
           echo "### CleanYourTV Persian Release APK" >> "$GITHUB_STEP_SUMMARY"
           echo "- Size: **$((size / 1024)) KB** ($size bytes)" >> "$GITHUB_STEP_SUMMARY"
@@ -46,5 +47,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CleanYourTV-Persian-APK
-          path: launcher/app/build/outputs/apk/release/app-release.apk
+          path: CleanYourTV-Persian.apk
           retention-days: 30
+
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v3.8.0-persian"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" CleanYourTV-Persian.apk --clobber
+          else
+            gh release create "$TAG" CleanYourTV-Persian.apk \
+              --title "CleanYourTV Persian v3.8.0" \
+              --latest \
+              --notes "Auto-built release APK from GitHub Actions. See THANKS.md for credits."
+          fi
