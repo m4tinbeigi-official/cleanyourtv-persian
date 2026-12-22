@@ -34,6 +34,9 @@ public final class LauncherSettingsActivity extends Activity {
     private final TextView[] dockChoices = new TextView[DOCK_OPACITIES.length];
     private static final String[] CLOCK_FORMATS = {"system", "12", "24"};
     private final TextView[] clockChoices = new TextView[CLOCK_FORMATS.length];
+    private static final String[] LANG_CODES = {"", "fa", "en"};
+    private final TextView[] langChoices = new TextView[LANG_CODES.length];
+    private TextView shamsiDateChoice;
     private TextView wallpaperChoice;
     private TextView animationsChoice;
     private TextView advancedChoice;
@@ -43,6 +46,8 @@ public final class LauncherSettingsActivity extends Activity {
     private int rowsBelowDock;
     private int dockOpacity;
     private String clockFormat;
+    private String language;
+    private boolean shamsiDate;
     private boolean animations;
     private boolean advancedEffects;
 
@@ -62,6 +67,8 @@ public final class LauncherSettingsActivity extends Activity {
         rowsBelowDock = config.rowsBelowDock;
         dockOpacity = config.dockOpacity;
         clockFormat = config.clockFormat;
+        language = config.locale;
+        shamsiDate = config.shamsiDate;
         animations = config.animations;
         advancedEffects = config.animations && config.advancedEffects;
 
@@ -113,6 +120,19 @@ public final class LauncherSettingsActivity extends Activity {
                 refresh();
             });
         }
+        int[] langIds = {R.id.langSystem, R.id.langFa, R.id.langEn};
+        for (int i = 0; i < langIds.length; i++) {
+            final String value = LANG_CODES[i];
+            langChoices[i] = findViewById(langIds[i]);
+            langChoices[i].setOnClickListener(v -> {
+                if (value.equals(language)) return;
+                language = value;
+                if (value.isEmpty()) choices.edit().remove(Config.LOCALE_KEY).apply();
+                else choices.edit().putString(Config.LOCALE_KEY, value).apply();
+                changed();
+                recreate();
+            });
+        }
         // Mirror text alignment without globally opting the launcher into RTL. Numeric rows
         // still need explicit ordering in Android's no-supportsRtl compatibility mode.
         if (getResources().getBoolean(R.bool.rtl_menu_bar))
@@ -122,7 +142,15 @@ public final class LauncherSettingsActivity extends Activity {
             reverseRow(rowChoices);
             reverseRow(dockChoices);
             reverseRow(clockChoices);
+            reverseRow(langChoices);
         }
+        shamsiDateChoice = findViewById(R.id.shamsiDateChoice);
+        shamsiDateChoice.setOnClickListener(v -> {
+            shamsiDate = !shamsiDate;
+            choices.edit().putBoolean(Config.SHAMSI_DATE_KEY, shamsiDate).apply();
+            changed();
+            refresh();
+        });
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
         animationsChoice = findViewById(R.id.animationsChoice);
@@ -157,12 +185,16 @@ public final class LauncherSettingsActivity extends Activity {
             if (!hasOnTvChoices()) return;
             choices.edit().remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
                     .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
-                    .remove(Config.DOCK_OPACITY_KEY).remove(Config.CLOCK_FORMAT_KEY).remove(OpenOnStart.KEY).commit();
+                    .remove(Config.DOCK_OPACITY_KEY).remove(Config.CLOCK_FORMAT_KEY)
+                    .remove(Config.SHAMSI_DATE_KEY).remove(Config.LOCALE_KEY)
+                    .remove(OpenOnStart.KEY).commit();
             Config current = Config.load(this);
             columns = current.columns;
             rowsBelowDock = current.rowsBelowDock;
             dockOpacity = current.dockOpacity;
             clockFormat = current.clockFormat;
+            language = current.locale;
+            shamsiDate = current.shamsiDate;
             animations = current.animations;
             advancedEffects = current.animations && current.advancedEffects;
             changed();
@@ -305,6 +337,11 @@ public final class LauncherSettingsActivity extends Activity {
         for (int i = 0; i < clockChoices.length; i++) {
             clockChoices[i].setSelected(CLOCK_FORMATS[i].equals(clockFormat));
         }
+        for (int i = 0; i < langChoices.length; i++) {
+            langChoices[i].setSelected(LANG_CODES[i].equals(language));
+        }
+        shamsiDateChoice.setText(getString(R.string.shamsi_date_state,
+                getString(shamsiDate ? R.string.on : R.string.off)));
         animationsChoice.setText(getString(R.string.animations_state,
                 getString(animations ? R.string.on : R.string.off)));
         advancedChoice.setText(getString(R.string.advanced_effects_state,
@@ -324,7 +361,8 @@ public final class LauncherSettingsActivity extends Activity {
         return choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)
-                || choices.contains(Config.CLOCK_FORMAT_KEY) || choices.contains(OpenOnStart.KEY);
+                || choices.contains(Config.CLOCK_FORMAT_KEY) || choices.contains(Config.SHAMSI_DATE_KEY)
+                || choices.contains(Config.LOCALE_KEY) || choices.contains(OpenOnStart.KEY);
     }
 
     private void open(Intent intent) {

@@ -152,4 +152,9 @@
     <string name="clock_format_system">سیستم</string>
     <string name="clock_format_12">۱۲ ساعته</string>
     <string name="clock_format_24">۲۴ ساعته</string>
+    <string name="shamsi_date_state">تاریخ شمسی: %1$s</string>
+    <string name="language_label">زبان</string>
+    <string name="language_system">سیستم</string>
+    <string name="language_persian">فارسی</string>
+    <string name="language_english">English</string>
 </resources>

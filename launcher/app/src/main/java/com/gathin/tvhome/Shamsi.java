@@ -16,11 +16,23 @@ final class Shamsi {
     private Shamsi() {
     }
 
-    /** e.g. "27 Mehr 1405" */
+    /** e.g. "27 Mehr 1405", or "۲۷ مهر ۱۴۰۵" in Persian. */
     static String today(Resources res) {
         Calendar c = Calendar.getInstance();
         int[] j = toJalali(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH));
-        return j[2] + " " + res.getString(MONTHS[j[1] - 1]) + " " + j[0];
+        String out = j[2] + " " + res.getString(MONTHS[j[1] - 1]) + " " + j[0];
+        String lang = res.getConfiguration().getLocales().get(0).getLanguage();
+        return "fa".equals(lang) ? toPersianDigits(out) : out;
+    }
+
+    static String toPersianDigits(String s) {
+        StringBuilder sb = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch >= '0' && ch <= '9') sb.append((char) ('\u06F0' + (ch - '0')));
+            else sb.append(ch);
+        }
+        return sb.toString();
     }
 
     /** Gregorian to Jalali, the 33-year-cycle algorithm used by jalaali-js. Returns {year, month, day}. */

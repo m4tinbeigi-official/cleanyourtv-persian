@@ -160,4 +160,9 @@
     <string name="clock_format_system">System</string>
     <string name="clock_format_12">12-hour</string>
     <string name="clock_format_24">24-hour</string>
+    <string name="shamsi_date_state">Shamsi date: %1$s</string>
+    <string name="language_label">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_persian">فارسی</string>
+    <string name="language_english">English</string>
 </resources>
