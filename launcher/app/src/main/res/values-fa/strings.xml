@@ -157,4 +157,10 @@
     <string name="language_system">سیستم</string>
     <string name="language_persian">فارسی</string>
     <string name="language_english">English</string>
+    <string name="vpn_app_label">برنامه VPN</string>
+    <string name="vpn_app_state">برنامه VPN: %1$s</string>
+    <string name="tile_hide">مخفی کردن از صفحه اصلی</string>
+    <string name="hidden_apps_state">برنامه‌های مخفی‌شده: %1$d</string>
+    <string name="hidden_apps_title">برنامه‌های مخفی‌شده</string>
+    <string name="hidden_apps_restore_all">نمایش همه</string>
 </resources>

@@ -165,4 +165,10 @@
     <string name="language_system">System</string>
     <string name="language_persian">فارسی</string>
     <string name="language_english">English</string>
+    <string name="vpn_app_label">VPN app</string>
+    <string name="vpn_app_state">VPN app: %1$s</string>
+    <string name="tile_hide">Hide from Home</string>
+    <string name="hidden_apps_state">Hidden apps: %1$d</string>
+    <string name="hidden_apps_title">Hidden apps</string>
+    <string name="hidden_apps_restore_all">Show all</string>
 </resources>

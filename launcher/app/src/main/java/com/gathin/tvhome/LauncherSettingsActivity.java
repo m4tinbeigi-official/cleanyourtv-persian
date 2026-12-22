@@ -17,7 +17,9 @@ import android.widget.Toast;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Remote-friendly settings owned by the launcher; system settings stay one row away. */
 public final class LauncherSettingsActivity extends Activity {
@@ -37,6 +39,8 @@ public final class LauncherSettingsActivity extends Activity {
     private static final String[] LANG_CODES = {"", "fa", "en"};
     private final TextView[] langChoices = new TextView[LANG_CODES.length];
     private TextView shamsiDateChoice;
+    private TextView vpnAppChoice;
+    private TextView hiddenAppsChoice;
     private TextView wallpaperChoice;
     private TextView animationsChoice;
     private TextView advancedChoice;
@@ -47,6 +51,7 @@ public final class LauncherSettingsActivity extends Activity {
     private int dockOpacity;
     private String clockFormat;
     private String language;
+    private String vpnApp;
     private boolean shamsiDate;
     private boolean animations;
     private boolean advancedEffects;
@@ -68,6 +73,7 @@ public final class LauncherSettingsActivity extends Activity {
         dockOpacity = config.dockOpacity;
         clockFormat = config.clockFormat;
         language = config.locale;
+        vpnApp = config.vpnApp;
         shamsiDate = config.shamsiDate;
         animations = config.animations;
         advancedEffects = config.animations && config.advancedEffects;
@@ -151,6 +157,10 @@ public final class LauncherSettingsActivity extends Activity {
             changed();
             refresh();
         });
+        vpnAppChoice = findViewById(R.id.vpnAppChoice);
+        vpnAppChoice.setOnClickListener(v -> showVpnAppPicker());
+        hiddenAppsChoice = findViewById(R.id.hiddenAppsChoice);
+        hiddenAppsChoice.setOnClickListener(v -> showHiddenAppsPicker());
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
         animationsChoice = findViewById(R.id.animationsChoice);
@@ -187,13 +197,14 @@ public final class LauncherSettingsActivity extends Activity {
                     .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
                     .remove(Config.DOCK_OPACITY_KEY).remove(Config.CLOCK_FORMAT_KEY)
                     .remove(Config.SHAMSI_DATE_KEY).remove(Config.LOCALE_KEY)
-                    .remove(OpenOnStart.KEY).commit();
+                    .remove(Config.VPN_APP_KEY).remove(OpenOnStart.KEY).commit();
             Config current = Config.load(this);
             columns = current.columns;
             rowsBelowDock = current.rowsBelowDock;
             dockOpacity = current.dockOpacity;
             clockFormat = current.clockFormat;
             language = current.locale;
+            vpnApp = current.vpnApp;
             shamsiDate = current.shamsiDate;
             animations = current.animations;
             advancedEffects = current.animations && current.advancedEffects;
@@ -251,8 +262,7 @@ public final class LauncherSettingsActivity extends Activity {
                 .show();
     }
 
-    /** Off, then every app with a TV entry point by name. Saved at once; it is read on the next boot. */
-    private void showOpenOnStartPicker() {
+    private List<String[]> installedTvApps() {
         PackageManager pm = getPackageManager();
         List<String[]> apps = new ArrayList<>();
         Intent tv = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
@@ -264,6 +274,12 @@ public final class LauncherSettingsActivity extends Activity {
             if (!seen) apps.add(new String[]{r.loadLabel(pm).toString(), pkg});
         }
         Collections.sort(apps, (a, b) -> a[0].compareToIgnoreCase(b[0]));
+        return apps;
+    }
+
+    /** Off, then every app with a TV entry point by name. Saved at once; it is read on the next boot. */
+    private void showOpenOnStartPicker() {
+        List<String[]> apps = installedTvApps();
         String[] labels = new String[apps.size() + 1];
         labels[0] = getString(R.string.off);
         String current = choices.getString(OpenOnStart.KEY, "");
@@ -287,16 +303,75 @@ public final class LauncherSettingsActivity extends Activity {
                 .show();
     }
 
-    /** The picked app's name, its package when it is gone, or Off. */
-    private String openOnStartLabel() {
-        String pkg = choices.getString(OpenOnStart.KEY, "");
-        if (pkg.isEmpty()) return getString(R.string.off);
+    /** Off, then every installed TV app by name so the owner can choose their VPN app from the remote. */
+    private void showVpnAppPicker() {
+        List<String[]> apps = installedTvApps();
+        String[] labels = new String[apps.size() + 1];
+        labels[0] = getString(R.string.off);
+        int checked = 0;
+        for (int i = 0; i < apps.size(); i++) {
+            labels[i + 1] = apps.get(i)[0];
+            if (apps.get(i)[1].equals(vpnApp)) checked = i + 1;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.vpn_app_label)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    vpnApp = which == 0 ? "" : apps.get(which - 1)[1];
+                    choices.edit().putString(Config.VPN_APP_KEY, vpnApp).apply();
+                    changed();
+                    refresh();
+                })
+                .setNeutralButton(R.string.wallpaper_theme_default, (dialog, which) -> {
+                    choices.edit().remove(Config.VPN_APP_KEY).apply();
+                    vpnApp = Config.load(this).vpnApp;
+                    changed();
+                    refresh();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Lists apps hidden by the owner on the TV so any single app or all of them can be shown again. */
+    private void showHiddenAppsPicker() {
+        Set<String> saved = new HashSet<>(choices.getStringSet(Config.USER_HIDDEN_APPS_KEY, Collections.emptySet()));
+        if (saved.isEmpty()) return;
+        List<String[]> apps = new ArrayList<>();
+        for (String pkg : saved) apps.add(new String[]{appLabel(pkg), pkg});
+        Collections.sort(apps, (a, b) -> a[0].compareToIgnoreCase(b[0]));
+        String[] labels = new String[apps.size()];
+        for (int i = 0; i < apps.size(); i++) labels[i] = apps.get(i)[0];
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.hidden_apps_title)
+                .setItems(labels, (dialog, which) -> {
+                    saved.remove(apps.get(which)[1]);
+                    choices.edit().putStringSet(Config.USER_HIDDEN_APPS_KEY, saved).apply();
+                    changed();
+                    refresh();
+                })
+                .setNeutralButton(R.string.hidden_apps_restore_all, (dialog, which) -> {
+                    choices.edit().remove(Config.USER_HIDDEN_APPS_KEY).apply();
+                    changed();
+                    refresh();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** The app's label, or its package name if it was uninstalled. */
+    private String appLabel(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return getString(R.string.off);
         try {
             PackageManager pm = getPackageManager();
             return pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
         } catch (PackageManager.NameNotFoundException e) {
             return pkg;
         }
+    }
+
+    /** The picked app's name, its package when it is gone, or Off. */
+    private String openOnStartLabel() {
+        return appLabel(choices.getString(OpenOnStart.KEY, ""));
     }
 
     private static int indexOf(List<File> images, String name) {
@@ -342,6 +417,10 @@ public final class LauncherSettingsActivity extends Activity {
         }
         shamsiDateChoice.setText(getString(R.string.shamsi_date_state,
                 getString(shamsiDate ? R.string.on : R.string.off)));
+        vpnAppChoice.setText(getString(R.string.vpn_app_state, appLabel(vpnApp)));
+        int hiddenCount = choices.getStringSet(Config.USER_HIDDEN_APPS_KEY, Collections.emptySet()).size();
+        hiddenAppsChoice.setVisibility(hiddenCount > 0 ? View.VISIBLE : View.GONE);
+        if (hiddenCount > 0) hiddenAppsChoice.setText(getString(R.string.hidden_apps_state, hiddenCount));
         animationsChoice.setText(getString(R.string.animations_state,
                 getString(animations ? R.string.on : R.string.off)));
         advancedChoice.setText(getString(R.string.advanced_effects_state,
@@ -362,7 +441,8 @@ public final class LauncherSettingsActivity extends Activity {
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)
                 || choices.contains(Config.CLOCK_FORMAT_KEY) || choices.contains(Config.SHAMSI_DATE_KEY)
-                || choices.contains(Config.LOCALE_KEY) || choices.contains(OpenOnStart.KEY);
+                || choices.contains(Config.LOCALE_KEY) || choices.contains(Config.VPN_APP_KEY)
+                || choices.contains(OpenOnStart.KEY);
     }
 
     private void open(Intent intent) {

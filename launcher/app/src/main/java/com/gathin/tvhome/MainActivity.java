@@ -4010,6 +4010,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             if (LibraryApps.save(this, pkg, false)) reloadApps(false);
             else Toast.makeText(this, R.string.library_save_failed, Toast.LENGTH_LONG).show();
         });
+        addSettingsMenuRow(rows, popup, R.string.tile_hide, () -> {
+            SharedPreferences prefs = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE);
+            Set<String> hidden = new HashSet<>(prefs.getStringSet(Config.USER_HIDDEN_APPS_KEY, Collections.emptySet()));
+            hidden.add(pkg);
+            prefs.edit().putStringSet(Config.USER_HIDDEN_APPS_KEY, hidden).apply();
+            recreate();
+        });
         // Some firmware has no App info page at all; a row that only toasts "can't open" helps nobody.
         Intent info = SystemSettings.appInfo(this, pkg);
         if (info != null) addSettingsMenuRow(rows, popup, R.string.library_app_info, () -> open(info));

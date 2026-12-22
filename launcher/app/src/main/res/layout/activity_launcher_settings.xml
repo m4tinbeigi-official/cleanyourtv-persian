@@ -132,6 +132,17 @@
             android:layout_marginTop="18dp" />
 
         <TextView
+            android:id="@+id/vpnAppChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/hiddenAppsChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/wallpaperChoice"
             style="@style/SettingsRow"
             android:layout_marginTop="18dp" />
