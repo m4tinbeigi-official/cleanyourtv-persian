@@ -392,6 +392,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private Drawable fitted(Drawable banner) {
         float density = ctx.getResources().getDisplayMetrics().density;
         Bitmap bitmap;
+        boolean owned = false;
         int[] size;
         if (banner instanceof BitmapDrawable) {
             bitmap = ((BitmapDrawable) banner).getBitmap();
@@ -406,6 +407,7 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int times = 1;
             while (times < 4 && size[0] * times * 2 < width) times *= 2;   // drawn larger, then halved below
             bitmap = Bitmap.createBitmap(size[0] * times, size[1] * times, Bitmap.Config.ARGB_8888);
+            owned = true;
             banner.setBounds(0, 0, bitmap.getWidth(), bitmap.getHeight());
             banner.draw(new Canvas(bitmap));
             hugeArt = true;
@@ -414,9 +416,14 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
         // Halved first while it is more than twice too big: one bilinear step skips pixels and leaves thin lettering rough.
         while (bitmap.getWidth() >= size[0] * 2 && bitmap.getHeight() >= size[1] * 2) {
-            bitmap = Bitmap.createScaledBitmap(bitmap, bitmap.getWidth() / 2, bitmap.getHeight() / 2, true);
+            Bitmap next = Bitmap.createScaledBitmap(bitmap, bitmap.getWidth() / 2, bitmap.getHeight() / 2, true);
+            if (owned && next != bitmap) bitmap.recycle();
+            bitmap = next;
+            owned = true;
         }
-        return new BitmapDrawable(ctx.getResources(), Bitmap.createScaledBitmap(bitmap, size[0], size[1], true));
+        Bitmap scaled = Bitmap.createScaledBitmap(bitmap, size[0], size[1], true);
+        if (owned && scaled != bitmap) bitmap.recycle();
+        return new BitmapDrawable(ctx.getResources(), scaled);
     }
 
     /** icon_tiles: the app's icon centred on a dark banner-shaped tile, for apps whose own banner crops badly. */
