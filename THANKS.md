@@ -1,8 +1,20 @@
-# سپاس‌گزاری / Acknowledgements
+# سازندگان و سپاس‌گزاری / Creators & Acknowledgements
 
-این نسخه شامل فونت **وزیرمتن (Vazirmatn)** و **۶۵ پول ریکوئست** آماده مرج (`bot-suggests:merge`) از مخزن اصلی [`Gathin23/cleanyourtv`](https://github.com/Gathin23/cleanyourtv) است که روی شاخه `upstream-merge-ready-prs` اعمال شده‌اند.
+<div align="center">
 
-با تشکر فراوان از **۳۰ مشارکت‌کننده** عزیز که با کارهایشان این پروژه را بهتر کردند:
+<h1>Rick Sanchez</h1>
+
+**سازنده اصلی / Original Creator:** Gathin ([@Gathin23](https://github.com/Gathin23)) — [`Gathin23/cleanyourtv`](https://github.com/Gathin23/cleanyourtv)
+
+**نسخه فارسی / Persian Edition:** [@m4tinbeigi-official](https://github.com/m4tinbeigi-official) — [`m4tinbeigi-official/cleanyourtv-persian`](https://github.com/m4tinbeigi-official/cleanyourtv-persian)
+
+</div>
+
+---
+
+## مشارکت‌کنندگان و سازندگان (۳۰ نفر — ۶۵ پول ریکوئست ادغام‌شده)
+
+با تشکر فراوان از **تمام ۳۰ مشارکت‌کننده** عزیز که با کارهایشان این پروژه را بهتر کردند:
 
 - @aboelhmd — [#5127](https://github.com/Gathin23/cleanyourtv/pull/5127)
 - @anihal — [#5065](https://github.com/Gathin23/cleanyourtv/pull/5065)
@@ -37,4 +49,4 @@
 
 ---
 
-Thank you to all 30 contributors above for your pull requests to `Gathin23/cleanyourtv`, which are included in this build!
+Thank you to **Rick Sanchez**, original creator **Gathin (@Gathin23)**, **@m4tinbeigi-official**, and all 30 contributors above!

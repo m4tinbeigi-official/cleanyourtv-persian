@@ -360,6 +360,20 @@ ADB شبکه‌ای روی پورت 5555 رمزنگاری نمی‌شود و د�
 
 [راهنمای مشارکت و تست‌ها](CONTRIBUTING.md) · [دستورالعمل دستیارهای کدنویسی](AGENTS.md)
 
+## سازندگان
+
+<div align="center">
+
+<h1>Rick Sanchez</h1>
+
+**سازنده اصلی:** Gathin ([@Gathin23](https://github.com/Gathin23)) · **نسخه فارسی:** [@m4tinbeigi-official](https://github.com/m4tinbeigi-official)
+
+**مشارکت‌کنندگان (۳۰ نفر):** @aboelhmd · @anihal · @AryanTiwari0808 · @biteuljiouce · @chioranionutcatalin · @csharpe72 · @EdwinSantos · @gesievi · @ianphil · @jain05vaibhav · @jmaeder · @juanmartin · @JustAkhiraa · @Kerbrume · @LanceOsom · @Loocj-dev-real · @magicdude4eva · @Mnementh · @Momad-Y · @mstits · @origamiofficial · @Radapls · @ribenajuice · @Seigiard · @ShockwaveNN · @Sp0Xik · @Surajsinghpawar · @svorobovichtom · @tilentur · @xbsheng
+
+جزئیات کامل PRها در [THANKS.md](THANKS.md)
+
+</div>
+
 <a href="https://github.com/Gathin23/cleanyourtv/graphs/contributors"><img src="https://contrib.rocks/image?repo=Gathin23/cleanyourtv&columns=16&max=400" alt="مشارکت‌کنندگان پروژه"></a>
 
 <details>
