@@ -615,6 +615,15 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             return;
         }
+        if (ParentalPin.isLocked(ctx, e.pkg)) {
+            ParentalPin.prompt(ctx, R.string.pin_enter_title, () -> launchUnlocked(e));
+            return;
+        }
+        launchUnlocked(e);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void launchUnlocked(Entry e) {
         Intent i = new Intent(Intent.ACTION_MAIN)
                 .setComponent(e.component)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);

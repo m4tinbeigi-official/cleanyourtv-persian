@@ -52,6 +52,7 @@ public final class LauncherSettingsActivity extends Activity {
     private TextView showStatsChoice;
     private TextView alwaysShowNamesChoice;
     private TextView autoNightDimChoice;
+    private TextView parentalPinChoice;
     private TextView wallpaperChoice;
     private TextView animationsChoice;
     private TextView advancedChoice;
@@ -199,6 +200,8 @@ public final class LauncherSettingsActivity extends Activity {
             changed();
             refresh();
         });
+        parentalPinChoice = findViewById(R.id.parentalPinChoice);
+        parentalPinChoice.setOnClickListener(v -> ParentalPin.promptSetOrRemove(this, this::refresh));
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
         findViewById(R.id.backupExportChoice).setOnClickListener(v -> exportSettings());
@@ -472,6 +475,8 @@ public final class LauncherSettingsActivity extends Activity {
                 getString(alwaysShowNames ? R.string.on : R.string.off)));
         autoNightDimChoice.setText(getString(R.string.auto_night_dim_state,
                 getString(autoNightDim ? R.string.on : R.string.off)));
+        parentalPinChoice.setText(getString(R.string.pin_state,
+                getString(ParentalPin.isSet(this) ? R.string.on : R.string.off)));
         animationsChoice.setText(getString(R.string.animations_state,
                 getString(animations ? R.string.on : R.string.off)));
         advancedChoice.setText(getString(R.string.advanced_effects_state,

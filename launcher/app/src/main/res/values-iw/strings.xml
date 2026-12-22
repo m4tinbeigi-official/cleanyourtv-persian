@@ -174,4 +174,15 @@
     <string name="backup_imported">ההגדרות שוחזרו</string>
     <string name="backup_failed">הגיבוי נכשל</string>
     <string name="backup_missing">לא נמצא גיבוי</string>
+    <string name="pin_state">קוד הורים (PIN): %1$s</string>
+    <string name="pin_enter_title">הזן קוד בן 4 ספרות</string>
+    <string name="pin_set_title">הגדר קוד בן 4 ספרות</string>
+    <string name="pin_wrong">קוד שגוי</string>
+    <string name="pin_length_error">הקוד חייב להכיל 4 ספרות</string>
+    <string name="pin_saved">הקוד נשמר</string>
+    <string name="pin_removed">הקוד הוסר</string>
+    <string name="tile_lock">נעל עם קוד</string>
+    <string name="tile_unlock">בטל נעילה</string>
+    <string name="tile_locked_toast">האפליקציה ננעלה</string>
+    <string name="tile_unlocked_toast">הנעילה בוטלה</string>
 </resources>
