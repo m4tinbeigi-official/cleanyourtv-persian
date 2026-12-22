@@ -154,4 +154,24 @@
     <string name="clock_format_system">מערכת</string>
     <string name="clock_format_12">12 שעות</string>
     <string name="clock_format_24">24 שעות</string>
+    <string name="shamsi_date_state">תאריך פרסי: %1$s</string>
+    <string name="language_label">שפה</string>
+    <string name="language_system">מערכת</string>
+    <string name="language_persian">فارسی</string>
+    <string name="language_english">English</string>
+    <string name="vpn_app_label">אפליקציית VPN</string>
+    <string name="vpn_app_state">אפליקציית VPN: %1$s</string>
+    <string name="tile_hide">הסתר ממסך הבית</string>
+    <string name="hidden_apps_state">אפליקציות מוסתרות: %1$d</string>
+    <string name="hidden_apps_title">אפליקציות מוסתרות</string>
+    <string name="hidden_apps_restore_all">הצג הכול</string>
+    <string name="show_stats_state">נתוני מערכת: %1$s</string>
+    <string name="always_show_names_state">הצג תמיד שמות אפליקציות: %1$s</string>
+    <string name="auto_night_dim_state">מצב לילה אוטומטי (22:00–06:00): %1$s</string>
+    <string name="backup_export">גיבוי הגדרות</string>
+    <string name="backup_import">שחזור גיבוי</string>
+    <string name="backup_exported">הגיבוי נשמר</string>
+    <string name="backup_imported">ההגדרות שוחזרו</string>
+    <string name="backup_failed">הגיבוי נכשל</string>
+    <string name="backup_missing">לא נמצא גיבוי</string>
 </resources>

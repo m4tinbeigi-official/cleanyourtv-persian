@@ -163,4 +163,13 @@
     <string name="hidden_apps_state">برنامه‌های مخفی‌شده: %1$d</string>
     <string name="hidden_apps_title">برنامه‌های مخفی‌شده</string>
     <string name="hidden_apps_restore_all">نمایش همه</string>
+    <string name="show_stats_state">آمار سیستم: %1$s</string>
+    <string name="always_show_names_state">نمایش همیشگی نام برنامه‌ها: %1$s</string>
+    <string name="auto_night_dim_state">حالت شب خودکار (۲۲:۰۰ تا ۰۶:۰۰): %1$s</string>
+    <string name="backup_export">پشتیبان‌گیری از تنظیمات</string>
+    <string name="backup_import">بازگردانی پشتیبان</string>
+    <string name="backup_exported">نسخه پشتیبان ذخیره شد</string>
+    <string name="backup_imported">تنظیمات بازگردانی شد</string>
+    <string name="backup_failed">عملیات پشتیبان‌گیری ناموفق بود</string>
+    <string name="backup_missing">فایل پشتیبانی یافت نشد</string>
 </resources>

@@ -49,6 +49,9 @@ final class Config {
     static final String LOCALE_KEY = "locale";
     static final String VPN_APP_KEY = "vpn_app";
     static final String USER_HIDDEN_APPS_KEY = "user_hidden_apps";
+    static final String SHOW_STATS_KEY = "show_stats";
+    static final String ALWAYS_SHOW_NAMES_KEY = "always_show_names";
+    static final String AUTO_NIGHT_DIM_KEY = "auto_night_dim";
     /**
      * Counts the changes made in Launcher settings. Home remembers the count it was built with and rebuilds on
      * resume when it differs, however the settings were left (see MainActivity#onResume).
@@ -723,6 +726,8 @@ final class Config {
         clockFormat = choices.getString(CLOCK_FORMAT_KEY, clockFormat);
         shamsi = choices.getBoolean(SHAMSI_DATE_KEY, shamsi);
         locale = choices.getString(LOCALE_KEY, locale).trim();
+        showStats = choices.getBoolean(SHOW_STATS_KEY, showStats);
+        alwaysShowNames = choices.getBoolean(ALWAYS_SHOW_NAMES_KEY, alwaysShowNames);
         if (choices.contains(VPN_APP_KEY)) vpn = choices.getString(VPN_APP_KEY, vpn).trim();
         Set<String> userHidden = choices.getStringSet(USER_HIDDEN_APPS_KEY, Collections.emptySet());
         if (userHidden != null && !userHidden.isEmpty()) {
@@ -815,12 +820,14 @@ final class Config {
             if (!"absent".equals(token)) editor.remove("columns").remove("animations")
                     .remove("advanced_effects").remove(ROWS_BELOW_DOCK_KEY).remove(WALLPAPER_CHOICE_KEY)
                     .remove(DOCK_OPACITY_KEY).remove(CLOCK_FORMAT_KEY)
-                    .remove(SHAMSI_DATE_KEY).remove(LOCALE_KEY).remove(VPN_APP_KEY);
+                    .remove(SHAMSI_DATE_KEY).remove(LOCALE_KEY).remove(VPN_APP_KEY)
+                    .remove(SHOW_STATS_KEY).remove(ALWAYS_SHOW_NAMES_KEY).remove(AUTO_NIGHT_DIM_KEY);
             editor.putString(THEME_SIGNATURE_KEY, signature).commit();
         } else if (!seen.equals(signature)) {
             choices.edit().remove("columns").remove("animations").remove("advanced_effects")
                     .remove(ROWS_BELOW_DOCK_KEY).remove(WALLPAPER_CHOICE_KEY).remove(DOCK_OPACITY_KEY)
                     .remove(CLOCK_FORMAT_KEY).remove(SHAMSI_DATE_KEY).remove(LOCALE_KEY).remove(VPN_APP_KEY)
+                    .remove(SHOW_STATS_KEY).remove(ALWAYS_SHOW_NAMES_KEY).remove(AUTO_NIGHT_DIM_KEY)
                     .putString(THEME_SIGNATURE_KEY, signature).commit();
         }
     }

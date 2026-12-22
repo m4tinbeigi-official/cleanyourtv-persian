@@ -54,6 +54,18 @@
                 android:includeFontPadding="false" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/dreamShamsiDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textDirection="rtl"
+            android:gravity="right"
+            android:textColor="#A6FFFFFF"
+            android:textSize="18sp"
+            android:fontFamily="@string/font_regular"
+            android:visibility="gone" />
+
         <TextClock
             android:id="@+id/dreamDate"
             android:layout_width="wrap_content"

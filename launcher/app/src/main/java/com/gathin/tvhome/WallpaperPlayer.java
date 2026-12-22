@@ -62,6 +62,7 @@ final class WallpaperPlayer {
     /** config.xml latitude and longitude for the sun's times, and today's {sunrise, sunset} once worked out. */
     private final String latitude, longitude;
     private LocalDate sunDay;
+    private final SharedPreferences settingsPrefs;
     private int[] sun;
 
     WallpaperPlayer(Context context, FrameLayout root, Config config) {
@@ -90,6 +91,8 @@ final class WallpaperPlayer {
         image = new ImageView(context);
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
         image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        settingsPrefs = context.getSharedPreferences(Config.SETTINGS_NAME, Context.MODE_PRIVATE);
+        applyNightDim();
         names = config.wallpaperCaptions && config.wallpaperEnabled && !files.isEmpty()
                 ? WallpaperCaptions.read(files.get(0).getParentFile()) : Collections.emptyMap();
         caption = names.isEmpty() ? null : makeCaption(context, root);
@@ -167,7 +170,18 @@ final class WallpaperPlayer {
         decoder.shutdownNow();
     }
 
+    private void applyNightDim() {
+        boolean on = settingsPrefs != null && settingsPrefs.getBoolean(Config.AUTO_NIGHT_DIM_KEY, false);
+        if (!on || !WallpaperRotation.clockSet(System.currentTimeMillis())) {
+            image.setAlpha(1f);
+            return;
+        }
+        int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        image.setAlpha(hour >= 22 || hour < 6 ? 0.55f : 1f);
+    }
+
     void update() {
+        applyNightDim();
         if (!active || closed || loading || files.isEmpty()) return;
         // Before network time arrives a TV without a clock battery reads 1970: changing now would flip the picture
         // at boot and again once the clock is set. The picture from showFirst stays until the time is real.

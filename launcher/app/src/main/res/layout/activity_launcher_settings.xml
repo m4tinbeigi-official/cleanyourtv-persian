@@ -143,9 +143,36 @@
             android:visibility="gone" />
 
         <TextView
+            android:id="@+id/showStatsChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/alwaysShowNamesChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/autoNightDimChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
             android:id="@+id/wallpaperChoice"
             style="@style/SettingsRow"
             android:layout_marginTop="18dp" />
+
+        <TextView
+            android:id="@+id/backupExportChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp"
+            android:text="@string/backup_export" />
+
+        <TextView
+            android:id="@+id/backupImportChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp"
+            android:text="@string/backup_import" />
 
         <TextView
             android:id="@+id/animationsChoice"

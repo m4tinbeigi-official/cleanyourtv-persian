@@ -14,11 +14,19 @@ import android.widget.TextView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /** Remote-friendly settings owned by the launcher; system settings stay one row away. */
@@ -41,6 +49,9 @@ public final class LauncherSettingsActivity extends Activity {
     private TextView shamsiDateChoice;
     private TextView vpnAppChoice;
     private TextView hiddenAppsChoice;
+    private TextView showStatsChoice;
+    private TextView alwaysShowNamesChoice;
+    private TextView autoNightDimChoice;
     private TextView wallpaperChoice;
     private TextView animationsChoice;
     private TextView advancedChoice;
@@ -53,6 +64,9 @@ public final class LauncherSettingsActivity extends Activity {
     private String language;
     private String vpnApp;
     private boolean shamsiDate;
+    private boolean showStats;
+    private boolean alwaysShowNames;
+    private boolean autoNightDim;
     private boolean animations;
     private boolean advancedEffects;
 
@@ -75,6 +89,9 @@ public final class LauncherSettingsActivity extends Activity {
         language = config.locale;
         vpnApp = config.vpnApp;
         shamsiDate = config.shamsiDate;
+        showStats = config.showStats;
+        alwaysShowNames = config.alwaysShowNames;
+        autoNightDim = choices.getBoolean(Config.AUTO_NIGHT_DIM_KEY, false);
         animations = config.animations;
         advancedEffects = config.animations && config.advancedEffects;
 
@@ -161,8 +178,31 @@ public final class LauncherSettingsActivity extends Activity {
         vpnAppChoice.setOnClickListener(v -> showVpnAppPicker());
         hiddenAppsChoice = findViewById(R.id.hiddenAppsChoice);
         hiddenAppsChoice.setOnClickListener(v -> showHiddenAppsPicker());
+        showStatsChoice = findViewById(R.id.showStatsChoice);
+        showStatsChoice.setOnClickListener(v -> {
+            showStats = !showStats;
+            choices.edit().putBoolean(Config.SHOW_STATS_KEY, showStats).apply();
+            changed();
+            refresh();
+        });
+        alwaysShowNamesChoice = findViewById(R.id.alwaysShowNamesChoice);
+        alwaysShowNamesChoice.setOnClickListener(v -> {
+            alwaysShowNames = !alwaysShowNames;
+            choices.edit().putBoolean(Config.ALWAYS_SHOW_NAMES_KEY, alwaysShowNames).apply();
+            changed();
+            refresh();
+        });
+        autoNightDimChoice = findViewById(R.id.autoNightDimChoice);
+        autoNightDimChoice.setOnClickListener(v -> {
+            autoNightDim = !autoNightDim;
+            choices.edit().putBoolean(Config.AUTO_NIGHT_DIM_KEY, autoNightDim).apply();
+            changed();
+            refresh();
+        });
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
+        findViewById(R.id.backupExportChoice).setOnClickListener(v -> exportSettings());
+        findViewById(R.id.backupImportChoice).setOnClickListener(v -> importSettings());
         animationsChoice = findViewById(R.id.animationsChoice);
         animationsChoice.setOnClickListener(v -> {
             animations = !animations;
@@ -197,7 +237,9 @@ public final class LauncherSettingsActivity extends Activity {
                     .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
                     .remove(Config.DOCK_OPACITY_KEY).remove(Config.CLOCK_FORMAT_KEY)
                     .remove(Config.SHAMSI_DATE_KEY).remove(Config.LOCALE_KEY)
-                    .remove(Config.VPN_APP_KEY).remove(OpenOnStart.KEY).commit();
+                    .remove(Config.VPN_APP_KEY).remove(Config.SHOW_STATS_KEY)
+                    .remove(Config.ALWAYS_SHOW_NAMES_KEY).remove(Config.AUTO_NIGHT_DIM_KEY)
+                    .remove(OpenOnStart.KEY).commit();
             Config current = Config.load(this);
             columns = current.columns;
             rowsBelowDock = current.rowsBelowDock;
@@ -206,6 +248,9 @@ public final class LauncherSettingsActivity extends Activity {
             language = current.locale;
             vpnApp = current.vpnApp;
             shamsiDate = current.shamsiDate;
+            showStats = current.showStats;
+            alwaysShowNames = current.alwaysShowNames;
+            autoNightDim = false;
             animations = current.animations;
             advancedEffects = current.animations && current.advancedEffects;
             changed();
@@ -421,6 +466,12 @@ public final class LauncherSettingsActivity extends Activity {
         int hiddenCount = choices.getStringSet(Config.USER_HIDDEN_APPS_KEY, Collections.emptySet()).size();
         hiddenAppsChoice.setVisibility(hiddenCount > 0 ? View.VISIBLE : View.GONE);
         if (hiddenCount > 0) hiddenAppsChoice.setText(getString(R.string.hidden_apps_state, hiddenCount));
+        showStatsChoice.setText(getString(R.string.show_stats_state,
+                getString(showStats ? R.string.on : R.string.off)));
+        alwaysShowNamesChoice.setText(getString(R.string.always_show_names_state,
+                getString(alwaysShowNames ? R.string.on : R.string.off)));
+        autoNightDimChoice.setText(getString(R.string.auto_night_dim_state,
+                getString(autoNightDim ? R.string.on : R.string.off)));
         animationsChoice.setText(getString(R.string.animations_state,
                 getString(animations ? R.string.on : R.string.off)));
         advancedChoice.setText(getString(R.string.advanced_effects_state,
@@ -436,13 +487,85 @@ public final class LauncherSettingsActivity extends Activity {
         followThemeChoice.setSelected(!hasOnTvChoices());
     }
 
+    private File backupFile() {
+        File dir = getExternalFilesDir(null);
+        return new File(dir != null ? dir : getFilesDir(), "cleanyourtv-settings.json");
+    }
+
+    private void exportSettings() {
+        try {
+            JSONObject obj = new JSONObject();
+            for (Map.Entry<String, ?> e : choices.getAll().entrySet()) {
+                String k = e.getKey();
+                if (Config.SETTINGS_REVISION_KEY.equals(k) || Config.THEME_SIGNATURE_KEY.equals(k)) continue;
+                Object v = e.getValue();
+                if (v instanceof Set<?>) {
+                    JSONArray arr = new JSONArray();
+                    for (Object item : (Set<?>) v) if (item != null) arr.put(String.valueOf(item));
+                    obj.put(k, arr);
+                } else {
+                    obj.put(k, v);
+                }
+            }
+            try (FileOutputStream out = new FileOutputStream(backupFile())) {
+                out.write(obj.toString(2).getBytes(StandardCharsets.UTF_8));
+            }
+            Toast.makeText(this, R.string.backup_exported, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.backup_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void importSettings() {
+        File file = backupFile();
+        if (!file.isFile()) {
+            Toast.makeText(this, R.string.backup_missing, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            byte[] data = new byte[(int) file.length()];
+            try (FileInputStream in = new FileInputStream(file)) {
+                int read = 0;
+                while (read < data.length) {
+                    int n = in.read(data, read, data.length - read);
+                    if (n < 0) break;
+                    read += n;
+                }
+            }
+            JSONObject obj = new JSONObject(new String(data, StandardCharsets.UTF_8));
+            SharedPreferences.Editor editor = choices.edit();
+            Iterator<String> it = obj.keys();
+            while (it.hasNext()) {
+                String k = it.next();
+                Object v = obj.get(k);
+                if (v instanceof Boolean) editor.putBoolean(k, (Boolean) v);
+                else if (v instanceof Integer) editor.putInt(k, (Integer) v);
+                else if (v instanceof Long) editor.putLong(k, (Long) v);
+                else if (v instanceof String) editor.putString(k, (String) v);
+                else if (v instanceof JSONArray) {
+                    JSONArray arr = (JSONArray) v;
+                    Set<String> set = new HashSet<>();
+                    for (int i = 0; i < arr.length(); i++) set.add(arr.optString(i));
+                    editor.putStringSet(k, set);
+                }
+            }
+            editor.commit();
+            changed();
+            Toast.makeText(this, R.string.backup_imported, Toast.LENGTH_SHORT).show();
+            recreate();
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.backup_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
     private boolean hasOnTvChoices() {
         return choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(Config.DOCK_OPACITY_KEY)
                 || choices.contains(Config.CLOCK_FORMAT_KEY) || choices.contains(Config.SHAMSI_DATE_KEY)
                 || choices.contains(Config.LOCALE_KEY) || choices.contains(Config.VPN_APP_KEY)
-                || choices.contains(OpenOnStart.KEY);
+                || choices.contains(Config.SHOW_STATS_KEY) || choices.contains(Config.ALWAYS_SHOW_NAMES_KEY)
+                || choices.contains(Config.AUTO_NIGHT_DIM_KEY) || choices.contains(OpenOnStart.KEY);
     }
 
     private void open(Intent intent) {
